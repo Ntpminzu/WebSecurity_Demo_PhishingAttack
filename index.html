@@ -1,55 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 
 <head>
     <meta charset="UTF-8">
-    <title>Fullscreen Attack Demo</title>
+    <title>Fullscreen API Attack Demo</title>
 
-    <style>
-        body {
-            font-family: Arial;
-            text-align: center;
-            padding-top: 100px;
-        }
-
-        #attack {
-            display: none;
-            background: #0b1f44;
-            color: white;
-            height: 100vh;
-            width: 100vw;
-            position: fixed;
-            top: 0;
-            left: 0;
-        }
-
-        .fake-login {
-            margin-top: 200px;
-        }
-    </style>
+    <!-- CSS tách riêng -->
+    <link rel="stylesheet" href="css/attack.css">
 </head>
 
 <body>
 
-    <h2>▶ Click to watch the video</h2>
-    <button id="playBtn">Play</button>
+    <!-- ===== Landing Page ===== -->
+    <div id="landing">
+        <h2>▶ Click to watch the video</h2>
+        <button id="playBtn">Play</button>
+    </div>
 
+    <!-- ===== Attack Overlay ===== -->
     <div id="attack">
-        <div class="fake-login">
-            <h1>⚠ Session Expired</h1>
-            <p>Please login again</p>
-            <input placeholder="Username"><br><br>
-            <input type="password" placeholder="Password"><br><br>
-            <button>Login</button>
+
+        <!-- Fake Browser UI -->
+        <div class="fake-browser">
+            <img src="img/shopee1.png" alt="Fake browser bar">
+        </div>
+
+        <div class="attack-container">
+
+            <div class="left-banner">
+                <img src="img/sp2.png" alt="Shopee banner">
+            </div>
+
+            <div class="login-box">
+                <h2>Đăng nhập</h2>
+
+                <input type="text" placeholder="Email/Số điện thoại/Tên đăng nhập" disabled>
+                <input type="password" placeholder="Mật khẩu" disabled>
+
+                <button disabled>ĐĂNG NHẬP</button>
+
+                <p class="note">
+                    ⚠ Demo mô phỏng bảo mật web – không thu thập dữ liệu
+                </p>
+            </div>
+
         </div>
     </div>
 
     <script>
         document.getElementById("playBtn").onclick = () => {
             document.documentElement.requestFullscreen();
+
             setTimeout(() => {
+                document.getElementById("landing").style.display = "none";
                 document.getElementById("attack").style.display = "block";
-            }, 500);
+            }, 300);
         };
     </script>
 

@@ -1,24 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 
 <head>
     <meta charset="UTF-8">
     <title>Session Expired</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/attack.css">
 </head>
 
-<body class="fake-ui">
+<body>
 
-    <div class="fake-login">
-        <h2>⚠ Session Expired</h2>
-        <p>Please re-login to continue</p>
-
-        <input type="text" placeholder="Username">
-        <input type="password" placeholder="Password">
-        <button>Login</button>
+    <!-- Fake Browser UI -->
+    <div class="fake-browser">
+        <img src="img/shopee1.png" alt="Fake Browser UI">
     </div>
 
-    <script src="js/attack.js"></script>
+    <!-- Attack Content -->
+    <div class="attack-container">
+        <div class="left-banner">
+            <img src="img/sp2.png" alt="Shopee Banner">
+        </div>
+
+        <div class="login-box">
+            <h2>Đăng nhập</h2>
+
+            <input type="text" placeholder="Email/Số điện thoại/Tên đăng nhập" disabled>
+            <input type="password" placeholder="Mật khẩu" disabled>
+
+            <button disabled>ĐĂNG NHẬP</button>
+
+            <p class="note">
+                ⚠ Demo mô phỏng bảo mật web – không thu thập dữ liệu
+            </p>
+        </div>
+    </div>
+
 </body>
 
 </html>
