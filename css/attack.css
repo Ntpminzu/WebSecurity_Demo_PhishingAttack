@@ -29,3 +29,55 @@
     background-position: center top;
     background-size: cover;
 }
+/* ===== Landing Page ===== */
+#landing {
+    height: 100vh;
+    width: 100vw;
+    background: linear-gradient(135deg, #f53d2d, #ff7a18);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.landing-box {
+    background: white;
+    padding: 50px 60px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    max-width: 420px;
+}
+
+.landing-box h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: #f53d2d;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+#playBtn {
+    font-size: 18px;
+    padding: 15px 30px;
+    background: #f53d2d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#playBtn:hover {
+    background: #d73228;
+    transform: scale(1.05);
+}
+
+.hint {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #888;
+}
