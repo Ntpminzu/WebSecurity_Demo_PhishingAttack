@@ -81,3 +81,37 @@
     font-size: 13px;
     color: #888;
 }
+
+#overlay-alert {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height:100vh;
+  background: rgba(0, 0, 0, 0.7);
+  display: none;
+  z-index: 99999; /* đè lên tất cả */
+}
+
+.overlay-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #111;
+  color: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  width: 750px;
+  box-shadow: 0 0 20px red;
+}
+
+.overlay-box button {
+  margin-top: 15px;
+  padding: 8px 20px;
+  border: none;
+  background: crimson;
+  color: white;
+  cursor: pointer;
+}
