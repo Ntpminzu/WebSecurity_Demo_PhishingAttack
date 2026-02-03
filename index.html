@@ -7,41 +7,65 @@
   <!-- CSS tách riêng -->
   <link rel="stylesheet" href="css/attack.css">
 </head>
-
-<body>
-
-<!-- ===== Landing Page ===== -->
-<div id="landing">
-  <h2>▶ Click to watch the video</h2>
-  <button id="playBtn">Play</button>
-</div>
-
-<!-- ===== Attack Overlay ===== -->
-<div id="attack">
-
-  <!-- Fake Browser UI -->
-  <div class="fake-browser">
-    <img src="img/11.png" alt="Fake browser bar">
-  </div>
-
-  <div class="attack-container">
-
-    <div class="left-banner">
-      <img src="img/sp2.png" alt="Shopee banner">
+<div id="overlay-alert">
+    <div class="overlay-box">
+      <h2>⚠️ Group 2 daden</h2>
+      <p>Bảo An - Lê Nguyên - Tuấn Khanh - Gia Khánh </p>
+      <p><b>Đã đánh cắp trái tim bạn.</b></p>
+      <img src="img/image.png"><br><br>
+      <button id="closeOverlay">OK</button>
     </div>
   </div>
-</div>
+<body>
 
-<script>
+  <!-- ===== Landing Page ===== -->
+  <div id="landing">
+    <h2>▶ Click to watch the video</h2>
+    <button id="playBtn">Play</button>
+  </div>
+
+  <!-- ===== Attack Overlay ===== -->
+  <div id="attack">
+    <!-- Fake Browser UI -->
+    <div class="fake-browser">
+      <img src="img/11.png" alt="Fake browser bar">
+    </div>
+
+    <div class="attack-container">
+
+      <div class="left-banner">
+        <img src="img/sp2.png" alt="Shopee banner">
+      </div>
+    </div>
+  </div>
+  <script>
+  let attackActive = false;
+  let overlayVisible = false;
+
   document.getElementById("playBtn").onclick = () => {
     document.documentElement.requestFullscreen();
 
     setTimeout(() => {
       document.getElementById("landing").style.display = "none";
       document.getElementById("attack").style.display = "block";
+      attackActive = true;
     }, 300);
   };
-</script>
+
+  document.addEventListener("click", function () {
+    if (attackActive && !overlayVisible) {
+      overlayVisible = true;
+      document.getElementById("overlay-alert").style.display = "block";
+    }
+  }, true);
+
+  document.getElementById("closeOverlay").onclick = () => {
+    document.getElementById("overlay-alert").style.display = "none";
+    overlayVisible = false; // 🔥 cho phép click lần sau bật lại
+  };
+  </script>
+
+
 
 </body>
 </html>
