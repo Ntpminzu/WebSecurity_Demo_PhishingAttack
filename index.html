@@ -1,63 +1,47 @@
 <!DOCTYPE html>
 <html lang="vi">
-
 <head>
-    <meta charset="UTF-8">
-    <title>Fullscreen API Attack Demo</title>
+  <meta charset="UTF-8">
+  <title>Fullscreen API Attack Demo</title>
 
-    <!-- CSS tách riêng -->
-    <link rel="stylesheet" href="css/attack.css">
+  <!-- CSS tách riêng -->
+  <link rel="stylesheet" href="css/attack.css">
 </head>
 
 <body>
 
-    <!-- ===== Landing Page ===== -->
-    <div id="landing">
-        <h2>▶ Click to watch the video</h2>
-        <button id="playBtn">Play</button>
+<!-- ===== Landing Page ===== -->
+<div id="landing">
+  <h2>▶ Click to watch the video</h2>
+  <button id="playBtn">Play</button>
+</div>
+
+<!-- ===== Attack Overlay ===== -->
+<div id="attack">
+
+  <!-- Fake Browser UI -->
+  <div class="fake-browser">
+    <img src="img/11.png" alt="Fake browser bar">
+  </div>
+
+  <div class="attack-container">
+
+    <div class="left-banner">
+      <img src="img/sp2.png" alt="Shopee banner">
     </div>
+  </div>
+</div>
 
-    <!-- ===== Attack Overlay ===== -->
-    <div id="attack">
+<script>
+  document.getElementById("playBtn").onclick = () => {
+    document.documentElement.requestFullscreen();
 
-        <!-- Fake Browser UI -->
-        <div class="fake-browser">
-            <img src="img/shopee1.png" alt="Fake browser bar">
-        </div>
-
-        <div class="attack-container">
-
-            <div class="left-banner">
-                <img src="img/sp2.png" alt="Shopee banner">
-            </div>
-
-            <div class="login-box">
-                <h2>Đăng nhập</h2>
-
-                <input type="text" placeholder="Email/Số điện thoại/Tên đăng nhập" disabled>
-                <input type="password" placeholder="Mật khẩu" disabled>
-
-                <button disabled>ĐĂNG NHẬP</button>
-
-                <p class="note">
-                    ⚠ Demo mô phỏng bảo mật web – không thu thập dữ liệu
-                </p>
-            </div>
-
-        </div>
-    </div>
-
-    <script>
-        document.getElementById("playBtn").onclick = () => {
-            document.documentElement.requestFullscreen();
-
-            setTimeout(() => {
-                document.getElementById("landing").style.display = "none";
-                document.getElementById("attack").style.display = "block";
-            }, 300);
-        };
-    </script>
+    setTimeout(() => {
+      document.getElementById("landing").style.display = "none";
+      document.getElementById("attack").style.display = "block";
+    }, 300);
+  };
+</script>
 
 </body>
-
 </html>
