@@ -1,0 +1,22 @@
+body.fake-ui {
+    background: #0b1f44;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial;
+    color: white;
+}
+
+.fake-login {
+    background: #1e3a5f;
+    padding: 30px;
+    border-radius: 8px;
+    width: 320px;
+}
+
+.fake-login input {
+    width: 100%;
+    margin: 8px 0;
+    padding: 10px;
+}
